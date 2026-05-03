@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1F2937">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="C Mastery">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzFGMjkzNyI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNU0yIDEybDEwIDUgMTAtNSIvPjwvc3ZnPg==">
+    <link rel="manifest" id="manifest-link">
+    <title>C Programming: 7-Day Strategic Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --theme-deep: #1F2937;
+            --theme-mid: #6B7280;
+            --theme-light: #F3F4F6;
+            --theme-bg: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--theme-bg);
+            color: #111827;
+        }
+
+        .panel {
+            background: #FFFFFF;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E5E7EB;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        pre {
+            background-color: #1E293B;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            overflow-x: auto;
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+
+        .keyword {
+            color: #F472B6;
+            font-weight: 500;
+        }
+
+        .string {
+            color: #A3E635;
+        }
+
+        .comment {
+            color: #94A3B8;
+            font-style: italic;
+        }
+
+        .type {
+            color: #38BDF8;
+            font-weight: 500;
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        .text-theme {
+            color: var(--theme-deep);
+        }
+
+        .bg-theme {
+            background-color: var(--theme-deep);
+        }
+
+        .bg-theme-light {
+            background-color: var(--theme-light);
+        }
+
+        .border-theme {
+            border-color: var(--theme-deep);
+        }
+
+        /* Custom Markdown Styles for AI Output */
+        .ai-prose h1,
+        .ai-prose h2,
+        .ai-prose h3 {
+            font-weight: 700;
+            color: #1F2937;
+            margin-top: 1.2em;
+            margin-bottom: 0.5em;
+        }
+
+        .ai-prose h3 {
+            font-size: 1.1rem;
+        }
+
+        .ai-prose p {
+            margin-bottom: 1em;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .ai-prose ul {
+            list-style-type: disc;
+            margin-left: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        .ai-prose ol {
+            list-style-type: decimal;
+            margin-left: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        .ai-prose li {
+            margin-bottom: 0.25em;
+            color: #374151;
+        }
+
+        .ai-prose code {
+            background-color: #F3F4F6;
+            padding: 0.2em 0.4em;
+            border-radius: 0.25em;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #DB2777;
+        }
+
+        .ai-prose pre {
+            background-color: #1E293B;
+            padding: 1em;
+            border-radius: 0.5em;
+            margin-bottom: 1em;
+            overflow-x: auto;
+        }
+
+        .ai-prose pre code {
+            background-color: transparent;
+            color: #E2E8F0;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .ai-prose strong {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        /* Floating Button Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4 md:p-6 lg:p-8 flex items-center justify-center overflow-hidden">
+
+    <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+
+        <!-- Header -->
+        <div class="lg:col-span-12 mb-2 px-2 flex justify-between items-end">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+                    C Programming <span class="text-theme">Mastery</span>
+                </h1>
+                <p class="text-gray-500 font-medium text-sm md:text-base">Hệ thống hóa toàn diện kỹ thuật lõi. Phân tích
+                    cấu trúc cấp thấp. Triển khai thực chiến có SOP.</p>
+            </div>
+            <div
+                class="hidden md:flex items-center gap-2 text-xs font-semibold bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                Hệ thống API kết nối
+            </div>
+        </div>
+
+        <!-- Sidebar / Timeline -->
+        <div class="lg:col-span-3 flex flex-col gap-3 h-[78vh] overflow-y-auto scrollbar-hide pr-2 pb-8" id="day-list">
+            <!-- Days will be injected here by JS -->
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="lg:col-span-9 panel rounded-2xl p-6 lg:p-10 relative overflow-y-auto h-[78vh] scrollbar-hide">
+            <div id="content-area" class="opacity-0 transition-opacity duration-300">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+
+        <!-- Floating AI Action Button (Always Accessible) -->
+        <button onclick="openEmptyChat()"
+            class="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-theme text-white p-4 rounded-full shadow-2xl hover:bg-gray-800 hover:scale-105 transition-all z-40 group flex items-center gap-3 animate-float border-2 border-gray-700">
+            <i data-lucide="bot" class="w-6 h-6 text-emerald-400"></i>
+            <span
+                class="hidden md:block font-bold text-sm max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">Hỏi
+                AI bài học này</span>
+        </button>
+
+        <!-- AI Modal Overlay (Chat Interface) -->
+        <div id="ai-modal"
+            class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+            <div class="bg-white w-full max-w-4xl h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-transform duration-300"
+                id="ai-modal-content">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center px-6 py-4 border-b border-gray-100 bg-gray-50 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-theme-light rounded-lg text-theme">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800" id="ai-modal-title">Cố vấn AI</h3>
+                            <p class="text-xs text-green-600 font-medium flex items-center gap-1"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-green-500 block"></span> Hệ thống đang lắng nghe
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="closeAiModal()"
+                        class="text-gray-400 hover:text-gray-700 transition-colors p-1.5 rounded-lg hover:bg-gray-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Chat History Body -->
+                <div id="ai-chat-container"
+                    class="p-6 overflow-y-auto flex-grow bg-gray-50/50 flex flex-col scrollbar-hide">
+                    <!-- Chat Bubbles will be injected here -->
+                </div>
+
+                <!-- Chat Input Footer -->
+                <div class="p-4 bg-white border-t border-gray-100 shrink-0">
+                    <div class="flex items-end gap-3 max-w-4xl mx-auto">
+                        <textarea id="ai-chat-input" rows="1"
+                            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-theme focus:border-theme resize-none shadow-inner"
+                            placeholder="Hỏi AI bất kỳ điều gì bạn chưa hiểu, hoặc yêu cầu viết code đáp án..."
+                            onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); submitCustomQuestion(); }"></textarea>
+                        <button onclick="submitCustomQuestion()"
+                            class="bg-theme text-white p-3 rounded-xl hover:bg-gray-800 transition-colors shadow-sm shrink-0">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="text-center mt-2 flex items-center justify-center gap-2">
+                        <i data-lucide="info" class="w-3 h-3 text-gray-400"></i>
+                        <span class="text-[10px] text-gray-400">Trợ giảng AI được cấp bộ nhớ hội thoại. Nó sẽ theo sát
+                            ngữ cảnh hiện tại của bạn.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GEMINI API CONFIGURATION ---
+        const apiKey = ""; // API Key is automatically injected by the environment
+
+        // Global State for Chat History
+        let currentChatHistory = [];
+
+        // Exponential Backoff API Caller with History Support
+        async function callGemini(history, retries = 5) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            // Format history for Gemini API Structure
+            const formattedContents = history.map(msg => ({
+                role: msg.role === 'user' ? 'user' : 'model',
+                parts: [{ text: msg.text }]
+            }));
+
+            const payload = {
+                contents: formattedContents,
+                systemInstruction: {
+                    parts: [{ text: "Bạn là chuyên gia thiết kế hệ thống và Cố vấn Lập trình C cấp thấp. Bạn đang hỗ trợ một Giám đốc vận hành/Hệ thống. Phong cách: Trực diện, sắc bén, chuyên nghiệp, cấu trúc dạng bullet points rõ ràng. QUAN TRỌNG: Nếu học viên yêu cầu code đáp án cho bất kỳ bài tập hoặc tình huống nào, HÃY SẴN SÀNG CUNG CẤP ĐOẠN MÃ NGUỒN HOÀN CHỈNH VÀ CHUẨN XÁC (bọc trong ```c). KHÔNG BAO GIỜ từ chối cung cấp code khi được người dùng yêu cầu thẳng thắn. Khi cung cấp code, hãy phân tích luồng chạy của code đó." }]
+                }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(res => setTimeout(res, Math.pow(2, i) * 1000));
+                }
+            }
+        }
+
+        // --- AI CHAT UI CONTROLS ---
+        const modal = document.getElementById('ai-modal');
+        const modalContent = document.getElementById('ai-modal-content');
+        const chatContainer = document.getElementById('ai-chat-container');
+        const chatInput = document.getElementById('ai-chat-input');
+        const aiTitle = document.getElementById('ai-modal-title');
+
+        function openAiModal(title) {
+            aiTitle.innerText = title;
+            chatContainer.innerHTML = '';
+            chatInput.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                chatInput.focus(); // Tự động đưa con trỏ vào khung nhập liệu
+            }, 10);
+        }
+
+        function closeAiModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function scrollToBottom() {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function appendUserMessage(text) {
+            const msg = `
+                <div class="mb-5 flex justify-end w-full">
+                    <div class="bg-gray-100 border border-gray-200 text-gray-800 px-5 py-3 rounded-2xl rounded-tr-sm text-sm shadow-sm max-w-[85%] whitespace-pre-wrap">${text}</div>
+                </div>`;
+            chatContainer.insertAdjacentHTML('beforeend', msg);
+            scrollToBottom();
+        }
+
+        function appendAIMessage(htmlText) {
+            const msg = `
+                <div class="mb-5 flex justify-start w-full">
+                    <div class="bg-white border border-gray-200 text-gray-800 px-6 py-5 rounded-2xl rounded-tl-sm text-sm shadow-sm ai-prose w-full max-w-[95%]">
+                        ${htmlText}
+                    </div>
+                </div>`;
+            chatContainer.insertAdjacentHTML('beforeend', msg);
+            lucide.createIcons();
+            scrollToBottom();
+        }
+
+        function appendSystemLoading() {
+            const id = 'loading-' + Date.now();
+            const msg = `
+                <div id="${id}" class="mb-5 flex justify-start w-full">
+                    <div class="bg-white border border-gray-100 text-gray-500 px-5 py-3 rounded-2xl rounded-tl-sm text-sm shadow-sm flex items-center gap-2">
+                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-theme"></i> Máy chủ AI đang phân tích dữ liệu...
+                    </div>
+                </div>`;
+            chatContainer.insertAdjacentHTML('beforeend', msg);
+            lucide.createIcons();
+            scrollToBottom();
+            return id;
+        }
+
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function appendErrorMsg() {
+            const msg = `
+                <div class="mb-5 flex justify-center w-full">
+                    <div class="bg-red-50 border border-red-100 text-red-600 px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i> Mất kết nối API. Xin vui lòng kiểm tra lại đường truyền và thử lại.
+                    </div>
+                </div>`;
+            chatContainer.insertAdjacentHTML('beforeend', msg);
+            lucide.createIcons();
+            scrollToBottom();
+        }
+
+        // --- AI ACTION HANDLERS ---
+
+        async function explainCurrentCode() {
+            const data = courseData[activeDay];
+            openAiModal(`Phân tích Kỹ thuật: ${data.title}`);
+
+            const displayMsg = "Hãy giải thích chi tiết cấu trúc luồng mã thực chiến trong bài học này.";
+            appendUserMessage(displayMsg);
+
+            // Xây dựng ngữ cảnh ngầm cho API
+            const internalPrompt = `Ngữ cảnh bài học: ${data.title}\nCode mẫu:\n\`\`\`c\n${data.practice}\n\`\`\`\nHãy phân tích cơ chế hoạt động của đoạn code trên ở mức độ hệ thống (low-level) và đánh giá tính ứng dụng của nó trong thực tế.`;
+
+            currentChatHistory = [{ role: 'user', text: internalPrompt }];
+            const loadingId = appendSystemLoading();
+
+            try {
+                const responseText = await callGemini(currentChatHistory);
+                currentChatHistory.push({ role: 'model', text: responseText });
+                removeElement(loadingId);
+                appendAIMessage(marked.parse(responseText));
+            } catch (err) {
+                removeElement(loadingId);
+                appendErrorMsg();
+            }
+        }
+
+        async function generateCurrentChallenge() {
+            const data = courseData[activeDay];
+            openAiModal(`Bài toán Thực chiến: ${data.title}`);
+
+            const displayMsg = "Hãy ra đề cho tôi một bài toán thực tế dựa trên nội dung bài học này để tôi rèn luyện.";
+            appendUserMessage(displayMsg);
+
+            const internalPrompt = `Dựa trên chủ đề lập trình C: "${data.title}" và các kiến thức lõi như: ${data.mechanics.join(" ")}, hãy tạo ra MỘT bài tập thực hành sát với thực tế vận hành doanh nghiệp (VD: quản lý kho, IoT, logic tài chính...).
+Yêu cầu:
+1. Nêu bối cảnh nghiệp vụ.
+2. Nêu Input/Output mong muốn.
+3. Gợi ý thuật toán (Không viết sẵn code đáp án ở bước này).
+4. QUAN TRỌNG: Ở cuối câu trả lời, hãy dặn học viên rằng nếu cần, có thể yêu cầu bạn viết mã nguồn (code) giải đáp hoàn chỉnh.`;
+
+            currentChatHistory = [{ role: 'user', text: internalPrompt }];
+            const loadingId = appendSystemLoading();
+
+            try {
+                const responseText = await callGemini(currentChatHistory);
+                currentChatHistory.push({ role: 'model', text: responseText });
+                removeElement(loadingId);
+                appendAIMessage(marked.parse(responseText));
+            } catch (err) {
+                removeElement(loadingId);
+                appendErrorMsg();
+            }
+        }
+
+        function openEmptyChat() {
+            const data = courseData[activeDay];
+            openAiModal(`Hỏi đáp Trực tuyến: ${data.title}`);
+            currentChatHistory = [];
+
+            // Lời chào mồi của AI khi mở khung chat trống
+            const greeting = `Chào bạn. Tôi là Trợ giảng AI. Chúng ta đang ở bài học **"${data.title}"**.\nBạn có điểm nào chưa rõ về cú pháp, vùng nhớ hay cơ chế vận hành của C trong phần này không? Hãy đặt câu hỏi.`;
+            appendAIMessage(marked.parse(greeting));
+            // Khởi tạo lịch sử với lời chào để giữ ngữ cảnh
+            currentChatHistory.push({ role: 'model', text: greeting });
+        }
+
+        async function submitCustomQuestion() {
+            const question = chatInput.value.trim();
+            if (!question) return;
+
+            chatInput.value = '';
+            appendUserMessage(question);
+
+            let promptToSend = question;
+            // Ép ngữ cảnh nếu lịch sử rỗng (phòng hờ)
+            if (currentChatHistory.length === 0) {
+                const data = courseData[activeDay];
+                promptToSend = `Ngữ cảnh hiện tại đang thảo luận về bài học: "${data.title}". Kiến thức cốt lõi: ${data.mechanics.join(" ")}.\n\nCâu hỏi của tôi: "${question}"`;
+            }
+
+            currentChatHistory.push({ role: 'user', text: promptToSend });
+            const loadingId = appendSystemLoading();
+
+            try {
+                const responseText = await callGemini(currentChatHistory);
+                currentChatHistory.push({ role: 'model', text: responseText });
+                removeElement(loadingId);
+                appendAIMessage(marked.parse(responseText));
+            } catch (err) {
+                removeElement(loadingId);
+                appendErrorMsg();
+            }
+        }
+
+        // Đóng modal khi bấm ra ngoài hoặc nhấn phím ESC
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeAiModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeAiModal();
+            }
+        });
+
+        // Tự động điều chỉnh kích thước ô nhập văn bản
+        chatInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight <= 120 ? this.scrollHeight : 120) + 'px';
+        });
+
+        // --- COURSE DATA ---
+        const courseData = [
+            {
+                day: "Day 1",
+                title: "Kiến trúc Lõi & Trình Biên Dịch",
+                icon: "cpu",
+                essence: "C là ngôn ngữ lập trình cấp thấp (Low-level). Bạn không tương tác với môi trường ảo, bạn đang viết các chỉ thị điều khiển trực tiếp CPU và RAM.",
+                why: "Biên dịch (Compile) khác hoàn toàn với Thông dịch (Interpret như Python). Trình thông dịch vừa đọc vừa chạy, sinh ra độ trễ. Ngôn ngữ C bắt buộc dịch MỘT LẦN toàn bộ mã nguồn thành file mã máy (0/1). Mục đích tối thượng là ép chương trình chạy với tốc độ vật lý nhanh nhất có thể của CPU. Bất cứ độ trễ nào trong quá trình thực thi đều là không được phép.",
+                application: "Lõi hệ điều hành, trình điều khiển thiết bị (Drivers), hệ thống nhúng IoT, hệ thống quản trị ngân hàng đòi hỏi tốc độ xử lý hàng triệu giao dịch/giây.",
+                mechanics: [
+                    "<b>Thuật toán (Algorithms):</b> Phải thỏa mãn Tính xác định (Definiteness - logic không mơ hồ) và Tính hữu hạn (Finiteness - bắt buộc có điểm dừng).",
+                    "<b>Syntax vs Semantics:</b> Sai cú pháp (Syntax) do sai từ vựng, thiếu dấu ; -> Compiler từ chối dịch. Sai ngữ nghĩa (Semantics) do logic lỗi (chia cho 0) -> Compiler vẫn dịch, nhưng chương trình ngưng hoạt động (Crash) khi chạy.",
+                    "<b>Từ khóa (Keywords):</b> int, return, float... là từ khóa hệ thống, tuyệt đối cấm dùng làm tên biến (Identifiers)."
+                ],
+                deepDive: [
+                    "<b>Các bước Pipeline biên dịch của GCC (GNU Compiler Collection):</b>",
+                    "1. <code>gcc -E</code> (Preprocessing): Xử lý các lệnh <code>#include</code>, <code>#define</code>, sinh ra file <code>.i</code>.",
+                    "2. <code>gcc -S</code> (Compilation): Biên dịch mã C thành hợp ngữ (Assembly language), sinh ra file <code>.s</code>.",
+                    "3. <code>gcc -c</code> (Assembly): Dịch hợp ngữ thành mã máy nhị phân chưa liên kết, sinh ra file object <code>.o</code>.",
+                    "4. <code>gcc -o</code> (Linking): Liên kết các file object và thư viện để tạo file thực thi <code>.exe</code> hoặc <code>.out</code>."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Mở VS Code, tạo một file mới tên là <code>main.c</code>.",
+                    "<b>Bước 2:</b> Khai báo thư viện I/O bằng <code>#include &lt;stdio.h&gt;</code> ở dòng đầu tiên.",
+                    "<b>Bước 3:</b> Viết hàm <code>int main() { return 0; }</code>. Đây là xương sống bắt buộc.",
+                    "<b>Bước 4:</b> Mở Terminal (Ctrl + \`). Gõ lệnh <code>gcc main.c -o app</code> để biên dịch.",
+                    "<b>Bước 5:</b> Gõ <code>./app</code> (trên Mac/Linux) hoặc <code>.\\app.exe</code> (trên Windows) để chạy."
+                ],
+                practice: `<span class="comment">// 1. Nạp thư viện hệ thống</span>
+#include &lt;stdio.h&gt; 
+
+<span class="comment">// 2. Cổng kích hoạt quy trình</span>
+<span class="keyword">int</span> main() { 
+    printf(<span class="string">"Hệ thống đã khởi động thành công.\\n"</span>);
+    
+    <span class="keyword">return</span> 0; <span class="comment">// 3. Báo cáo trạng thái an toàn cho HĐH</span>
+}`,
+                trap: "Bỏ qua lỗi Cảnh báo (Warning) của Compiler. Một hệ thống mạnh khỏe là hệ thống Zero-Warning. Cảnh báo cú pháp hôm nay có thể là lỗi sập hệ thống (Semantics Crash) ngày mai."
+            },
+            {
+                day: "Day 2",
+                title: "Bộ nhớ & Định vị Dữ liệu",
+                icon: "database",
+                essence: "Khai báo biến trong C là ra lệnh cho Hệ điều hành cấp phát một vùng nhớ vật lý với dung lượng chính xác tuyệt đối trên RAM.",
+                why: "Tại sao C bắt phải khai báo kiểu dữ liệu chặt chẽ (Strongly Typed)? Vì RAM là tài nguyên hữu hạn. Khi khai báo `int a;`, C chiếm đúng 4 bytes. Điều này giúp hệ thống quản lý bộ nhớ chính xác. Do không có cơ chế tự dọn rác (Garbage Collector), lập trình viên C phải tự kiểm soát tài nguyên của mình.",
+                application: "Kiểm soát tài nguyên ở cấp độ Byte. Lựa chọn sai kiểu dữ liệu (ví dụ dùng double thay vì float cho mảng hàng triệu phần tử) sẽ gây lãng phí RAM và làm chậm băng thông truyền tải.",
+                mechanics: [
+                    "<b>Ma trận Quyết định (Khi nào dùng gì?):</b><div class=\"mt-3 mb-1 overflow-x-auto rounded-xl border border-gray-200 shadow-sm\"><table class=\"min-w-full text-sm text-left\"><thead class=\"bg-gray-50 text-gray-700 font-bold border-b border-gray-200\"><tr><th class=\"px-4 py-3\">Kiểu</th><th class=\"px-4 py-3\">Dung lượng</th><th class=\"px-4 py-3\">Bản chất & Ứng dụng</th><th class=\"px-4 py-3 text-center\">Định dạng (I/O)</th></tr></thead><tbody class=\"divide-y divide-gray-100 bg-white\"><tr><td class=\"px-4 py-3 font-mono text-theme font-semibold\">int</td><td class=\"px-4 py-3 text-gray-500 whitespace-nowrap\">4 bytes</td><td class=\"px-4 py-3\"><b>Số nguyên.</b> Đếm (Vòng lặp, ID, Trạng thái). Tốc độ CPU xử lý nhanh tuyệt đối.</td><td class=\"px-4 py-3 text-center font-mono text-pink-500 bg-pink-50\">%d</td></tr><tr><td class=\"px-4 py-3 font-mono text-theme font-semibold\">float</td><td class=\"px-4 py-3 text-gray-500 whitespace-nowrap\">4 bytes</td><td class=\"px-4 py-3\"><b>Số thực đơn.</b> Có dung sai (Đồ họa 3D, Cảm biến, Nhiệt độ). Tiết kiệm RAM.</td><td class=\"px-4 py-3 text-center font-mono text-pink-500 bg-pink-50\">%f</td></tr><tr><td class=\"px-4 py-3 font-mono text-theme font-semibold\">double</td><td class=\"px-4 py-3 text-gray-500 whitespace-nowrap\">8 bytes</td><td class=\"px-4 py-3\"><b>Số thực chính xác cao.</b> Tọa độ GPS, Tính toán Khoa học, AI, Tài chính.</td><td class=\"px-4 py-3 text-center font-mono text-pink-500 bg-pink-50\">%lf</td></tr><tr><td class=\"px-4 py-3 font-mono text-theme font-semibold\">char</td><td class=\"px-4 py-3 text-gray-500 whitespace-nowrap\">1 byte</td><td class=\"px-4 py-3\"><b>Ký tự đơn lẻ.</b> Ánh xạ bảng mã ASCII. Xử lý dữ liệu văn bản ngắn.</td><td class=\"px-4 py-3 text-center font-mono text-pink-500 bg-pink-50\">%c</td></tr><tr><td class=\"px-4 py-3 font-mono text-theme font-semibold\">char[]</td><td class=\"px-4 py-3 text-gray-500 whitespace-nowrap\">N bytes</td><td class=\"px-4 py-3\"><b>Chuỗi (String).</b> Mảng nhiều ký tự nối tiếp. Quản lý văn bản, định danh.</td><td class=\"px-4 py-3 text-center font-mono text-pink-500 bg-pink-50\">%s</td></tr></tbody></table></div>",
+                    "<b>Quy tắc Địa chỉ (&):</b> Lệnh <code>scanf</code> BẮT BUỘC cần tham số địa chỉ <code>&</code> đối với biến cơ bản (int, float, char). TUY NHIÊN với chuỗi (char[]), KHÔNG DÙNG <code>&</code> vì bản thân tên mảng đã đại diện cho địa chỉ vùng nhớ.",
+                    "<b>Toán tử Kích thước (sizeof):</b> Khi đo dung lượng một biến bằng <code>sizeof()</code>, dùng định dạng <code>%zu</code>. Khi in địa chỉ RAM, dùng định dạng <code>%p</code> (Pointer/Hexadecimal)."
+                ],
+                deepDive: [
+                    "<b>Chi tiết cấu trúc cấp thấp:</b>",
+                    "1. <b>Bảng mã ASCII:</b> C không lưu trực tiếp ký tự. <code>char letter = 'A';</code> thực chất lưu số nguyên <code>65</code> (1 byte). Vì vậy, có thể cộng trừ ký tự: <code>'A' + 3 = 'D'</code>.",
+                    "2. <b>Chuẩn IEEE 754 cho Số thực:</b> <code>float</code> và <code>double</code> lưu thành 3 phần: Dấu (Sign), Số mũ (Exponent), Định trị (Mantissa). Cơ chế này khiến phép tính số thực luôn có sai số nhất định (Precision Loss).",
+                    "3. <b>Macro vs Const:</b> <code>#define PI 3.14</code> chỉ thay thế văn bản trước khi compile (không tốn RAM). <code>const float PI = 3.14;</code> thực sự cấp phát RAM nhưng khóa quyền ghi đè.",
+                    "4. <b>Type Casting (Ép kiểu):</b> Dùng <code>(float)5/2</code> để yêu cầu CPU chuyển số nguyên thành số thực trước khi tính toán, đảm bảo kết quả chính xác (2.5 thay vì 2)."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Khai báo các biến đại diện cho các kiểu dữ liệu (int, char, char[]). Gán giá trị khởi tạo cho chúng.",
+                    "<b>Bước 2:</b> Sử dụng hàm <code>printf</code> kết hợp với toán tử <code>sizeof()</code> và định dạng <code>%zu</code> để xuất dung lượng byte.",
+                    "<b>Bước 3:</b> Sử dụng <code>printf</code> kết hợp toán tử <code>&</code> và định dạng <code>%p</code> để xuất địa chỉ bộ nhớ gốc.",
+                    "<b>Bước 4:</b> Biên dịch và chạy thử. Quan sát sự khác biệt giữa địa chỉ cấp phát của biến int và mảng char."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="comment">// 1. Khai báo biến (Cấp phát vùng nhớ)</span>
+    <span class="keyword">int</span> total_users = 1500;
+    <span class="keyword">char</span> grade = 'A';
+    <span class="keyword">char</span> status[20] = "Active";
+
+    <span class="comment">// 2. Đo lường tài nguyên tiêu thụ</span>
+    printf(<span class="string">"Dung lượng biến users: %zu bytes\\n"</span>, <span class="keyword">sizeof</span>(total_users));
+
+    <span class="comment">// 3. Truy xuất tọa độ RAM (Dùng toán tử & và %p)</span>
+    printf(<span class="string">"Địa chỉ biến users trên RAM: %p\\n"</span>, &total_users);
+    printf(<span class="string">"Địa chỉ biến grade trên RAM: %p\\n"</span>, &grade);
+
+    <span class="comment">// Với chuỗi (char[]), tên biến chính là địa chỉ, không cần &</span>
+    printf(<span class="string">"Địa chỉ chuỗi status: %p\\n"</span>, status);
+
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Lỗi ghi đè vùng nhớ (Segmentation Fault / Buffer Overflow). Quên truyền '&' vào scanf cho biến đơn sẽ làm hệ thống ghi lỗi vào vùng cấm. Khai báo mảng char 10 ký tự nhưng nhập vào 20 ký tự sẽ gây tràn bộ đệm, làm hỏng dữ liệu kế cận."
+            },
+            {
+                day: "Day 3",
+                title: "Kiểm soát Dòng chảy I/O",
+                icon: "arrow-right-left",
+                essence: "Dữ liệu là một dòng chảy (Stream) liên tục từ Bàn phím (stdin) qua Bộ đệm (Buffer) vào Bộ nhớ (RAM) và xuất ra Màn hình (stdout).",
+                why: "Tại sao phải sử dụng Bộ đệm (Buffer)? Tốc độ CPU là hàng tỷ lệnh/giây, tốc độ gõ phím của con người chỉ vài ký tự/giây. Nếu CPU phải dừng lại chờ từng thao tác phím, hiệu suất sẽ giảm nghiêm trọng. Buffer là vùng nhớ tạm: Gom dữ liệu lại (chờ phím Enter) rồi mới đẩy toàn bộ vào CPU xử lý cùng lúc.",
+                application: "Thiết kế các phân hệ thu thập dữ liệu đầu vào. Đảm bảo phần mềm không bị treo hoặc xử lý sai khi nhận khối lượng dữ liệu lớn.",
+                mechanics: [
+                    "<b>printf() (Xuất dữ liệu):</b> Yêu cầu các định dạng (<code>%d</code>, <code>%f</code>, <code>%s</code>) để chuyển đổi dữ liệu thô trong RAM thành văn bản hiển thị ra màn hình.",
+                    "<b>scanf() (Nạp dữ liệu):</b> Cần địa chỉ đích (<code>&</code>) để xác định chính xác vị trí lưu trữ trong vùng nhớ.",
+                    "<b>Xử lý cấp thấp:</b> <code>getchar()</code> và <code>putchar()</code> được dùng để đọc/ghi trực tiếp từng byte đơn lẻ với tốc độ rất cao."
+                ],
+                deepDive: [
+                    "<b>Bản chất cơ chế 'Trôi lệnh' trong luồng I/O:</b>",
+                    "Khi gõ '20' và nhấn Enter, luồng stdin ghi nhận 3 ký tự: '2', '0', và phím xuống dòng '\\n'.",
+                    "Lệnh <code>scanf(\"%d\")</code> sẽ lấy phần số '20'. Ký tự '\\n' BỊ BỎ LẠI trong vùng đệm Buffer.",
+                    "Nếu lệnh tiếp theo là <code>scanf(\"%c\")</code> hoặc <code>getchar()</code>, nó sẽ tự động đọc ký tự '\\n' đang tồn đọng này và kết thúc ngay lập tức thay vì chờ người dùng nhập. Hiện tượng này gọi là trôi lệnh."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Khai báo hai biến: 1 biến <code>int</code> (tuổi) và 1 biến <code>char</code> (xếp hạng).",
+                    "<b>Bước 2:</b> Viết lệnh <code>scanf</code> nhập tuổi. Lúc này ký tự '\\n' (Enter) sẽ đọng lại trong Buffer.",
+                    "<b>Bước 3 (Bắt buộc):</b> Gọi hàm <code>getchar();</code> ngay phía dưới để hút ký tự '\\n' này đi.",
+                    "<b>Bước 4:</b> Viết lệnh <code>scanf</code> nhập xếp hạng. Biên dịch và chạy thử.",
+                    "<b>Bước 5 (Phân tích lỗi):</b> Thử comment (//) dòng <code>getchar()</code> lại, biên dịch và chạy. Quan sát chương trình tự động bỏ qua bước nhập xếp hạng để thấy tác hại của 'Trôi lệnh'."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">int</span> age;
+    <span class="keyword">char</span> grade;
+
+    <span class="comment">// 1. Nạp dữ liệu số nguyên</span>
+    printf(<span class="string">"Nhập tuổi: "</span>);
+    scanf(<span class="string">"%d"</span>, &age); <span class="comment">// Ký tự Enter (\\n) bị kẹt lại sau dòng này</span>
+
+    <span class="comment">// 2. DỌN RÁC BỘ ĐỆM (Hút ký tự \\n)</span>
+    getchar(); 
+
+    <span class="comment">// 3. Nạp dữ liệu ký tự</span>
+    printf(<span class="string">"Nhập hạng (A/B/C): "</span>);
+    scanf(<span class="string">"%c"</span>, &grade);
+
+    printf(<span class="string">"Xác nhận: Tuổi %d, Hạng %c\\n"</span>, age, grade);
+    
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Thiếu xử lý bộ đệm sau khi nhập số. Các quy trình nhập chuỗi/ký tự kế tiếp sẽ nhận dữ liệu rỗng hoặc sai lệch, làm hỏng toàn bộ luồng quy trình phía sau."
+            },
+            {
+                day: "Day 4",
+                title: "Biểu thức & Logic",
+                icon: "git-merge",
+                essence: "Trình biên dịch tính toán mọi biểu thức dựa trên hai quy tắc nghiêm ngặt: Quy tắc Ưu tiên (Precedence) và Quy tắc Kết hợp (Associativity).",
+                why: "Máy tính phân tích từ trái sang phải nhưng không theo tuyến tính đơn thuần. Để tính đúng `a = b + c * !d`, nó tra cứu Quy tắc ưu tiên. Các phép toán Logic (!) thực hiện trước, sau đó đến Nhân/Chia (*), rồi Cộng/Trừ (+), và cuối cùng mới là phép Gán (=).",
+                application: "Xây dựng các công thức tính toán tài chính, thuật toán cốt lõi và các điều kiện xác thực quy trình.",
+                mechanics: [
+                    "<b>L-value và R-value:</b> L-value là vùng nhớ (bên trái dấu =). R-value là giá trị cụ thể (bên phải dấu =). Phép gán chỉ có ý nghĩa khi bên trái là một vùng nhớ hợp lệ.",
+                    "<b>Quy tắc Ưu tiên:</b> Quyết định toán tử nào tính trước. Trong thực tế, luôn dùng ngoặc đơn <code>()</code> để đảm bảo biểu thức hoạt động đúng ý định thiết kế.",
+                    "<b>Quy tắc Kết hợp:</b> Dùng khi các toán tử có cùng mức ưu tiên. Phép gán (<code>=</code>) được tính từ Phải-sang-Trái. Phép toán số học tính từ Trái-sang-Phải."
+                ],
+                deepDive: [
+                    "<b>1. Tính năng Đoản mạch (Short-Circuit):</b>",
+                    "Cơ chế tối ưu của Compiler. Trong biểu thức <code>A && B</code>, nếu A sai (0), kết quả chắc chắn sai nên hệ thống BỎ QUA không xét B. Trong biểu thức <code>A || B</code>, nếu A đúng, hệ thống BỎ QUA B.",
+                    "<b>2. Thay đổi trạng thái ngầm (Side Effects):</b>",
+                    "Các phép toán như <code>a++</code> sẽ trả về giá trị trước, sau đó mới tăng biến. <code>++a</code> sẽ tăng biến rồi mới trả kết quả.",
+                    "<b>3. Logic True/False:</b>",
+                    "Ngôn ngữ C quy định <code>0</code> là False. TẤT CẢ các giá trị khác 0 (dù âm hay dương) đều được hiểu là True."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Khai báo các biến tham số: <code>a = 5, b = 10, c = 0</code>.",
+                    "<b>Bước 2:</b> Thay vì viết <code>a = a + b</code>, hãy viết <code>a += b</code> để làm quen với phép gán phức hợp (giúp tối ưu vòng lặp CPU).",
+                    "<b>Bước 3:</b> Viết câu lệnh <code>if</code> có biểu thức chia lấy phần dư hoặc chia nguyên cho <code>c</code> (Ví dụ: b / c).",
+                    "<b>Bước 4:</b> Đặt điều kiện an toàn <code>c != 0 &&</code> lên trước biểu thức chia. Điều này ép hệ thống kích hoạt Đoản mạch (Short-circuit).",
+                    "<b>Bước 5:</b> Chạy chương trình. Thay đổi giá trị của <code>c</code> để thấy chương trình không bị Crash do lỗi Divide by Zero."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">int</span> a = 5, b = 10, c = 0;
+
+    <span class="comment">// 1. Phép gán phức hợp</span>
+    a += b; <span class="comment">// Dịch mã máy sẽ ít thao tác hơn a = a + b</span>
+
+    <span class="comment">// 2. ĐÁNH GIÁ ĐOẢN MẠCH BẢO VỆ HỆ THỐNG</span>
+    <span class="comment">// Vì c = 0 (False), vế sau (b / c > 1) bị Compiler BỎ QUA HOÀN TOÀN.</span>
+    <span class="comment">// Nhờ vậy chương trình thoát được lỗi "Chia cho 0" chết người.</span>
+    <span class="keyword">if</span> (c != 0 && (b / c > 1)) {
+        printf(<span class="string">"Dữ liệu an toàn để xử lý.\\n"</span>);
+    } <span class="keyword">else</span> {
+        printf(<span class="string">"Hệ thống tự động ngắt do phát hiện chia cho 0.\\n"</span>);
+    }
+    
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Sử dụng sai toán tử Gán (=) thay cho So sánh (==) trong điều kiện. Lệnh `if(a = 5)` không kiểm tra a, mà gán a bằng 5. Vì phép gán trả về 5 (khác 0 -> True), nhánh điều kiện này sẽ luôn được kích hoạt bất chấp dữ liệu thực tế."
+            },
+            {
+                day: "Day 5",
+                title: "Tư duy Rẽ nhánh (if/else)",
+                icon: "git-branch",
+                essence: "Cung cấp cho chương trình khả năng kiểm tra điều kiện đầu vào và chuyển hướng luồng xử lý tương ứng.",
+                why: "Cấu trúc <code>if-else</code> giúp hệ thống linh hoạt phản hồi các kịch bản khác nhau. Nhánh <code>if</code> xử lý điều kiện chính. Nhánh <code>else</code> đảm bảo luôn có phương án dự phòng khi dữ liệu không như kỳ vọng, tránh tình trạng phần mềm bị 'treo' không biết làm gì tiếp theo.",
+                application: "Kiểm tra dữ liệu đầu vào (Validation), phân luồng quyền người dùng, và quyết định hướng đi của workflow dựa trên số liệu thực tế.",
+                mechanics: [
+                    "<b>Kiểm tra 1 chiều (if):</b> Dùng để xét điều kiện tiên quyết.",
+                    "<b>Rẽ nhánh 2 chiều (if-else):</b> Luôn đảm bảo luồng công việc đi đến kết quả xử lý.",
+                    "<b>Cấu trúc if liên tiếp (if - else if):</b> Xử lý nhiều điều kiện theo thứ tự. Ưu tiên quy tắc 'First Match Wins' (Gặp lệnh ĐÚNG đầu tiên, thực thi nhánh đó và kết thúc)."
+                ],
+                deepDive: [
+                    "<b>Hạn chế lồng cấp (Deep Nesting):</b>",
+                    "Việc lồng ghép quá nhiều lệnh if-else (hơn 3 cấp) làm giảm khả năng đọc hiểu và tăng độ phức tạp bảo trì mã nguồn.",
+                    "<b>Giải pháp - Cấu trúc Guard Clause:</b>",
+                    "Sử dụng tư duy loại trừ sớm. Thay vì kiểm tra điều kiện ĐÚNG để chạy tiếp, hãy kiểm tra điều kiện SAI để dừng và báo lỗi ngay. Phương pháp này giữ cho quy trình xử lý chính không bị lồng vào nhiều cấp ngoặc."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Giả lập dữ liệu hệ thống: Khai báo <code>int has_account = 0;</code> và <code>int balance = 50;</code>.",
+                    "<b>Bước 2:</b> Triển khai tư duy Guard Clause (Loại trừ sớm). Đừng dùng <code>if (has_account == 1)</code> bao ngoài tất cả logic.",
+                    "<b>Bước 3:</b> Viết các lệnh <code>if (!has_account) return 1;</code> để hất văng luồng xử lý ra khỏi hàm main nếu gặp lỗi.",
+                    "<b>Bước 4:</b> Đặt luồng xử lý thành công (Happy path) ở cuối file, không bị bọc trong bất kỳ ngoặc nhọn <code>{}</code> nào.",
+                    "<b>Bước 5:</b> Thay đổi biến giả lập thành trạng thái hợp lệ và chạy để kiểm chứng độ phẳng của logic."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">int</span> has_account = 1;
+    <span class="keyword">int</span> balance = 50;
+
+    <span class="comment">// 1. TƯ DUY GUARD CLAUSE (Ngắt sớm)</span>
+    <span class="comment">// Lọc tất cả điều kiện tồi tệ nhất và đẩy ra ngoài ngay lập tức</span>
+    <span class="keyword">if</span> (!has_account) {
+        printf(<span class="string">"Lỗi: Tài khoản không tồn tại.\\n"</span>);
+        <span class="keyword">return</span> 1; <span class="comment">// Dừng toàn bộ chương trình (Mã lỗi 1)</span>
+    }
+
+    <span class="keyword">if</span> (balance < 100) {
+        printf(<span class="string">"Lỗi: Số dư không đủ hạn mức.\\n"</span>);
+        <span class="keyword">return</span> 1;
+    }
+
+    <span class="comment">// 2. LUỒNG CHÍNH (Happy Path)</span>
+    <span class="comment">// Đến được đây nghĩa là dữ liệu sạch 100%. Code hoàn toàn phẳng.</span>
+    printf(<span class="string">"Bắt đầu quy trình rút tiền...\\n"</span>);
+    
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Sắp xếp cấu trúc `else if` sai thứ tự phạm vi. Khi lọc dữ liệu, cần sắp xếp điều kiện theo nguyên tắc từ hẹp đến rộng hoặc ngược lại. Việc sắp xếp lộn xộn sẽ khiến dữ liệu rơi vào sai nhánh quy trình do hệ thống luôn bắt điều kiện khớp đầu tiên."
+            },
+            {
+                day: "Day 6",
+                title: "Cấu trúc Phân luồng (Switch)",
+                icon: "layers",
+                essence: "Cấu trúc thiết kế riêng biệt để tối ưu việc đối chiếu một biến số nguyên với nhiều giá trị cố định khác nhau.",
+                why: "So với việc dùng hàng loạt lệnh `else if`, cấu trúc `switch-case` cung cấp hiệu suất cao hơn. Compiler dịch `switch` thành một 'Jump Table' trong bộ nhớ. Máy tính không cần kiểm tra từng trường hợp, nó dựa vào biến đầu vào và chuyển hướng trực tiếp đến khối lệnh tương ứng. Hiệu suất đạt O(1) thay vì O(n).",
+                application: "Phân loại trạng thái hệ thống (System States), xử lý điều hướng Menu người dùng, quản lý giao thức mạng.",
+                mechanics: [
+                    "<b>Biến đầu vào:</b> Chỉ chấp nhận dữ liệu có thể đếm được (như <code>int</code> hoặc <code>char</code>). Không hỗ trợ so sánh chuỗi văn bản hay số thập phân.",
+                    "<b>Trường hợp (case):</b> Mỗi nhánh là một giá trị hằng số cố định.",
+                    "<b>Mặc định (default):</b> Phương án xử lý các dữ liệu không khớp với bất kỳ case nào. Đóng vai trò bảo vệ an toàn cho hệ thống."
+                ],
+                deepDive: [
+                    "<b>Bản chất tính xuyên thấu (Fall-through):</b>",
+                    "Cấu trúc `switch` sẽ không tự dừng lại sau khi xử lý xong một `case`.",
+                    "Bắt buộc phải sử dụng chỉ thị <code>break;</code> để ngắt quy trình. Nếu không có `break`, chương trình sẽ tự động thực thi tất cả các khối lệnh của các case bên dưới.",
+                    "Tuy nhiên, có thể lợi dụng Fall-through để gom nhóm các giá trị dùng chung một luồng xử lý."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Khai báo một biến ký tự <code>char action = 'W';</code> (Giả lập bấm phím mũi tên).",
+                    "<b>Bước 2:</b> Tạo khối <code>switch(action)</code>.",
+                    "<b>Bước 3:</b> Viết <code>case 'w':</code> và <code>case 'W':</code> nằm sát nhau (không có lệnh ở giữa) để tạo hiệu ứng Gom nhóm luồng (Fall-through có chủ đích).",
+                    "<b>Bước 4:</b> Nhớ thêm <code>break;</code> sau khi hoàn tất logic của nhóm lệnh đó.",
+                    "<b>Bước 5 (Trải nghiệm điểm mù):</b> Thử cố tình xóa một chữ <code>break;</code>, chạy chương trình để quan sát hệ thống thực thi chồng chéo các lệnh bên dưới."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">char</span> action = 'W';
+
+    <span class="keyword">switch</span>(action) {
+        <span class="comment">// Lợi dụng Fall-through: Gom chung luồng xử lý cho chữ hoa/thường</span>
+        <span class="keyword">case</span> 'w':
+        <span class="keyword">case</span> 'W': 
+            printf(<span class="string">"Hệ thống di chuyển LÊN.\\n"</span>);
+            <span class="keyword">break</span>; <span class="comment">// Phanh bắt buộc. Xóa dòng này là hệ thống trượt dốc.</span>
+            
+        <span class="keyword">case</span> 's':
+        <span class="keyword">case</span> 'S':
+            printf(<span class="string">"Hệ thống di chuyển XUỐNG.\\n"</span>);
+            <span class="keyword">break</span>;
+            
+        <span class="keyword">default</span>: 
+            <span class="comment">// Xử lý các tín hiệu rác (Không khớp W/S)</span>
+            printf(<span class="string">"Cảnh báo: Lệnh điều khiển không hợp lệ.\\n"</span>);
+            <span class="keyword">break</span>;
+    }
+    
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Bỏ quên chỉ thị `break`. Khi đó, hệ thống sẽ thực thi chéo các luồng logic của nhiều nhánh cùng lúc. Compiler không ghi nhận đây là lỗi cú pháp, khiến quá trình dò tìm lỗi (debug) rất khó khăn."
+            },
+            {
+                day: "Day 7",
+                title: "Vòng lặp (Loops)",
+                icon: "repeat",
+                essence: "Ủy thác các khối lượng công việc tuyến tính, lặp đi lặp lại cho hệ thống tự động xử lý với hiệu suất cao.",
+                why: "Việc sử dụng 3 loại vòng lặp khác nhau phục vụ 3 nhóm bài toán vận hành cốt lõi: 1. <code>for</code>: Dùng khi biết trước chính xác quy mô vòng lặp. 2. <code>while</code>: Dùng khi giám sát điều kiện hệ thống (chạy đến khi có thay đổi). 3. <code>do-while</code>: Yêu cầu thực thi quy trình ít nhất một lần trước khi đánh giá kết quả.",
+                application: "Xử lý mảng dữ liệu (Data Arrays), duy trì quy trình lắng nghe sự kiện (Event Listener), thiết lập hệ thống xác thực người dùng.",
+                mechanics: [
+                    "<b>For:</b> Gộp chung Khởi tạo, Điều kiện, và Bước cập nhật trên cùng một dòng. Rất cấu trúc và dễ kiểm soát.",
+                    "<b>While:</b> Đánh giá điều kiện trước, chỉ thực thi khi điều kiện hợp lệ.",
+                    "<b>Do...while:</b> Thực thi toàn bộ lệnh trong khối một lần, sau đó mới kiểm tra điều kiện để quyết định có lặp tiếp hay không."
+                ],
+                deepDive: [
+                    "<b>Cơ chế ngắt luồng:</b>",
+                    "1. <code>break</code>: Chấm dứt vòng lặp hoàn toàn. Dùng để dừng quy trình sớm khi đã hoàn thành mục tiêu (tìm thấy dữ liệu).",
+                    "2. <code>continue</code>: Chỉ dừng vòng lặp hiện tại và chuyển ngay sang vòng kế tiếp. Dùng để bỏ qua các dữ liệu lỗi trong quá trình quét.",
+                    "3. <b>Quy tắc dấu chấm phẩy:</b> Riêng vòng lặp <code>do { ... } while();</code> bắt buộc phải đóng lại bằng dấu chấm phẩy theo quy định cú pháp."
+                ],
+                execution: [
+                    "<b>Bước 1:</b> Viết bài toán Xác thực (Validation) bằng vòng lặp <code>do-while</code>.",
+                    "<b>Bước 2:</b> Khai báo biến <code>passcode</code> lưu mật khẩu nhập vào, và biến đếm <code>retry_count = 0</code>.",
+                    "<b>Bước 3:</b> Trong thân vòng lặp <code>do</code>, viết lệnh <code>scanf</code> yêu cầu nhập mã PIN và tăng biến đếm <code>retry_count++</code>.",
+                    "<b>Bước 4:</b> Đặt điều kiện rào chắn <code>if (retry_count >= 3)</code> chứa lệnh <code>break;</code> để chống Brute-force (Nhập bừa liên tục).",
+                    "<b>Bước 5:</b> Chạy chương trình, thử nhập sai 3 lần liên tiếp để xem cầu dao (break) tự ngắt quy trình như thế nào."
+                ],
+                practice: `#include &lt;stdio.h&gt;
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">int</span> passcode;
+    <span class="keyword">int</span> retry_count = 0;
+
+    <span class="keyword">do</span> {
+        printf(<span class="string">"Nhập mã PIN (1234): "</span>);
+        scanf(<span class="string">"%d"</span>, &passcode);
+        retry_count++;
+        
+        <span class="comment">// Cắt cầu dao khẩn cấp bằng 'break' nếu vượt ngưỡng</span>
+        <span class="keyword">if</span> (retry_count >= 3 && passcode != 1234) {
+            printf(<span class="string">"\\nCẢNH BÁO: Tài khoản bị khóa do nhập sai 3 lần!\\n"</span>);
+            <span class="keyword">break</span>; <span class="comment">// Ngắt ngay vòng lặp</span>
+        }
+    } <span class="keyword">while</span> (passcode != 1234); <span class="comment">// Dấu chấm phẩy sinh tử</span>
+
+    <span class="comment">// Chỉ xác nhận thành công nếu passcode đúng</span>
+    <span class="keyword">if</span> (passcode == 1234) {
+        printf(<span class="string">"\\nXác thực thành công. Truy cập hệ thống...\\n"</span>);
+    }
+    
+    <span class="keyword">return</span> 0;
+}`,
+                trap: "Rủi ro Vòng lặp vô hạn (Infinite Loop). Xảy ra khi lập trình viên quên viết lệnh cập nhật trạng thái (bước nhảy) trong vòng lặp while, làm cho điều kiện dừng không bao giờ đạt được. Khi đó hệ thống sẽ treo cứng do CPU bị vắt kiệt tài nguyên."
+            }
+        ];
+
+        let activeDay = 0;
+
+        function renderSidebar() {
+            const list = document.getElementById('day-list');
+            list.innerHTML = '';
+
+            courseData.forEach((data, index) => {
+                const isActive = index === activeDay;
+                const div = document.createElement('div');
+
+                div.className = `p-4 rounded-xl cursor-pointer transition-all border-l-4 ${isActive ? 'bg-white border-theme shadow-sm' : 'border-transparent hover:bg-gray-100 text-gray-500'}`;
+
+                div.onclick = () => {
+                    activeDay = index;
+                    renderSidebar();
+                    renderContent();
+                };
+
+                div.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="p-2.5 rounded-lg transition-colors ${isActive ? 'bg-theme-light text-theme' : 'bg-gray-100 text-gray-400'}">
+                            <i data-lucide="${data.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-widest ${isActive ? 'text-theme' : 'text-gray-400'} mb-0.5">${data.day}</div>
+                            <div class="text-sm font-semibold ${isActive ? 'text-gray-900' : 'text-gray-600'} leading-tight">${data.title}</div>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function renderContent() {
+            const contentArea = document.getElementById('content-area');
+            const data = courseData[activeDay];
+
+            contentArea.classList.remove('opacity-100');
+            contentArea.classList.add('opacity-0');
+
+            setTimeout(() => {
+                let mechanicsHTML = data.mechanics.map(m => `
+                    <li class="flex items-start gap-3 mb-3">
+                        <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-theme shrink-0"></div>
+                        <div class="text-gray-700 leading-relaxed w-full">${m}</div>
+                    </li>`).join('');
+
+                let deepDiveHTML = data.deepDive ? data.deepDive.map(d => `
+                    <li class="flex items-start gap-3 mb-2.5">
+                        <div class="mt-1 w-1.5 h-1.5 rounded-none bg-gray-400 shrink-0 rotate-45"></div>
+                        <span class="text-gray-700 text-sm leading-relaxed">${d}</span>
+                    </li>`).join('') : '';
+
+                let executionHTML = data.execution ? data.execution.map(e => `
+                    <li class="flex items-start gap-3 mb-2.5 pb-2.5 border-b border-gray-100 last:border-0 last:pb-0 last:mb-0">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-theme shrink-0 mt-0.5"></i>
+                        <span class="text-gray-700 text-sm leading-relaxed">${e}</span>
+                    </li>`).join('') : '';
+
+                contentArea.innerHTML = `
+                    <!-- Header -->
+                    <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-100">
+                        <div class="p-3.5 bg-theme-light text-theme rounded-xl">
+                            <i data-lucide="${data.icon}" class="w-7 h-7"></i>
+                        </div>
+                        <div class="flex-grow flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-1">${data.day}</span>
+                                <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900">${data.title}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8 pb-6">
+                        <!-- TƯ DUY & BẢN CHẤT -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 relative overflow-hidden group">
+                                <h3 class="text-sm font-bold uppercase tracking-widest text-theme mb-3 flex items-center gap-2">
+                                    <i data-lucide="brain-circuit" class="w-4 h-4"></i> Bản chất (Why?)
+                                </h3>
+                                <p class="text-sm md:text-base text-gray-700 leading-relaxed relative z-10">${data.why}</p>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 relative overflow-hidden group">
+                                <h3 class="text-sm font-bold uppercase tracking-widest text-theme mb-3 flex items-center gap-2">
+                                    <i data-lucide="briefcase" class="w-4 h-4"></i> Thực tiễn (What for?)
+                                </h3>
+                                <p class="text-sm md:text-base text-gray-700 leading-relaxed relative z-10">${data.application}</p>
+                            </div>
+                        </div>
+
+                        <!-- Cơ chế vận hành -->
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4 flex items-center gap-2">
+                                <i data-lucide="settings-2" class="w-4 h-4"></i> Cơ chế Vận hành Cốt lõi
+                            </h3>
+                            <ul class="list-none m-0 p-0 text-sm md:text-base">
+                                ${mechanicsHTML}
+                            </ul>
+                        </div>
+
+                        <!-- Technical Deep Dive -->
+                        ${deepDiveHTML ? `
+                        <div class="bg-gray-100 rounded-xl p-6 border border-gray-200">
+                            <h3 class="text-xs font-bold uppercase tracking-widest text-gray-600 mb-4 flex items-center gap-2">
+                                <i data-lucide="microscope" class="w-4 h-4 text-gray-500"></i> Phân tích Kỹ thuật Sâu (Low-Level Deep Dive)
+                            </h3>
+                            <ul class="list-none m-0 p-0">
+                                ${deepDiveHTML}
+                            </ul>
+                        </div>` : ''}
+
+                        <!-- QUY TRÌNH THỰC THI (SOP) VÀ KHUNG MÃ -->
+                        <div class="pt-2">
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4 flex items-center gap-2">
+                                <i data-lucide="hammer" class="w-4 h-4"></i> Quy trình Triển khai (SOP)
+                            </h3>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                                <!-- SOP List -->
+                                <div class="lg:col-span-5 bg-white border border-gray-200 rounded-xl p-5 shadow-sm h-full flex flex-col relative group">
+                                    <h4 class="text-xs font-bold uppercase text-gray-400 mb-4 border-b border-gray-100 pb-2">Hướng dẫn Từng bước</h4>
+                                    <ul class="list-none m-0 p-0 flex-grow relative z-10">
+                                        ${executionHTML}
+                                    </ul>
+                                </div>
+                                
+                                <!-- Code -->
+                                <div class="lg:col-span-7 border border-gray-200 rounded-xl bg-white overflow-hidden shadow-sm h-full flex flex-col">
+                                    <div class="bg-gray-50 px-5 py-3 text-xs font-bold tracking-widest text-gray-600 uppercase flex items-center justify-between border-b border-gray-200">
+                                        <div class="flex items-center gap-2">
+                                            <i data-lucide="terminal-square" class="w-4 h-4 text-theme"></i> Mã nguồn thực chiến
+                                        </div>
+                                        <button onclick="explainCurrentCode()" class="text-[10px] bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 px-2 py-1 rounded-md transition-colors flex items-center gap-1 font-bold">
+                                            Phân tích AI ✨
+                                        </button>
+                                    </div>
+                                    <pre class="text-sm border-none rounded-none m-0 overflow-x-auto flex-grow"><code class="language-c">${data.practice}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trap -->
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 flex flex-col justify-center shadow-sm relative">
+                            <h3 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 flex items-center gap-2">
+                                <i data-lucide="shield-alert" class="w-4 h-4 text-gray-600"></i> Rủi ro Hệ thống
+                            </h3>
+                            <p class="text-sm text-gray-600 leading-relaxed border-l-2 border-gray-400 pl-4 py-1 relative z-10">${data.trap}</p>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 border-t border-gray-200 mt-8 flex flex-wrap gap-4 justify-end">
+                            <button onclick="generateCurrentChallenge()" class="flex items-center gap-2 bg-theme text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:bg-gray-800 transition-colors">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                                Tạo Thử thách AI
+                            </button>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+
+                contentArea.classList.remove('opacity-0');
+                contentArea.classList.add('opacity-100');
+            }, 150);
+        }
+
+        renderSidebar();
+        renderContent();
+
+        // --- PWA & APP DEPLOYMENT CONFIGURATION ---
+        function initAppEnvironment() {
+            // 1. Khởi tạo Manifest để Hệ điều hành nhận diện đây là một Ứng dụng
+            const manifest = {
+                "name": "C Programming Mastery",
+                "short_name": "C Mastery",
+                "start_url": window.location.href,
+                "display": "standalone",
+                "background_color": "#F8FAFC",
+                "theme_color": "#1F2937",
+                "icons": [{
+                    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzFGMjkzNyI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNU0yIDEybDEwIDUgMTAtNSIvPjwvc3ZnPg==",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml",
+                    "purpose": "any maskable"
+                }]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            document.getElementById('manifest-link').setAttribute('href', URL.createObjectURL(manifestBlob));
+
+            // 2. Kích hoạt Service Worker để cho phép cài đặt (Add to Home Screen)
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => { self.skipWaiting(); });
+                    self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+                    self.addEventListener('fetch', (e) => { 
+                        // Đảm bảo không bị crash khi mất mạng
+                        e.respondWith(fetch(e.request).catch(() => new Response('Ứng dụng đang mở. Lưu ý: Tính năng gọi AI cần có mạng internet.')));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => { });
+            }
+        }
+        initAppEnvironment();
+    </script>
+</body>
+
+</html>
